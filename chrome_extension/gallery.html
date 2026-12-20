@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page gallery · MediaDock Pro</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="barhead">
+  <a class="brand" data-brand href="dashboard.html"></a>
+  <a class="btn" href="dashboard.html" target="_blank" rel="noopener"><i data-ico="LayoutGrid" data-size="16"></i>Dashboard</a>
+</header>
+<main class="wrap">
+  <div class="head">
+    <div class="origin"><h1>Page gallery</h1><p id="source" class="sub"></p></div>
+    <div class="actions">
+      <button id="selectAll" disabled>Select visible</button><button id="clearAll" class="ghost" disabled>Clear</button>
+      <button id="zip" class="primary" disabled><i data-ico="FileArchive"></i><span id="zipLabel">Save images as ZIP</span></button>
+    </div>
+  </div>
+  <section class="tools">
+    <div class="chips">
+      <button class="chip active" data-filter="all" aria-pressed="true">All <span id="countAll"></span></button>
+      <button class="chip" data-filter="image" aria-pressed="false"><i data-ico="Image" data-size="15"></i>Images <span id="countImages"></span></button>
+      <button class="chip" data-filter="video" aria-pressed="false"><i data-ico="Film" data-size="15"></i>Videos <span id="countVideos"></span></button>
+    </div>
+    <label class="searchbox"><i data-ico="Search" data-size="16"></i><input id="search" type="search" placeholder="Search media" aria-label="Search media"></label>
+    <select id="minWidth" aria-label="Minimum width"><option value="0">Any width</option><option value="400">400 px or wider</option><option value="800">800 px or wider</option><option value="1200">1200 px or wider</option><option value="2000">2000 px or wider</option></select>
+    <select id="sort" aria-label="Sort by"><option value="default">Page order</option><option value="size">Largest first</option><option value="name">Filename</option></select>
+  </section>
+  <div class="summary">
+    <span id="summary" role="status">Loading gallery…</span>
+    <button class="small ghost" id="downloadIndividual" disabled><i data-ico="Download" data-size="15"></i>Save individually</button>
+    <button class="small ghost" id="copyLinks" disabled><i data-ico="Copy" data-size="15"></i>Copy links</button>
+  </div>
+  <section id="grid" class="grid"></section>
+  <footer class="muted">ZIP supports up to 150 images and 250 MB. Save direct videos individually. Some sites restrict access to files or previews.</footer>
+</main>
+<div id="status" role="status" class="toast" hidden></div>
+<script src="design.js"></script><script src="gallery.js"></script>
+</body></html>

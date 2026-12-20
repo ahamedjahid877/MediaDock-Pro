@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads · MediaDock Pro</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="identity"><a class="brand" data-brand href="#queue" aria-label="MediaDock Pro home"></a>
+      <button id="menu" class="ghost square" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i data-ico="Menu"></i></button>
+    </div>
+    <div id="navigation">
+      <nav id="tabs" aria-label="Dashboard">
+        <div class="eyebrow">Workspace</div>
+        <a class="nav" href="#queue" data-tab="queue"><i data-ico="Inbox"></i>Downloads<span id="running" hidden></span></a>
+        <a class="nav" href="#batch" data-tab="batch"><i data-ico="Layers3"></i>Batch download</a>
+        <a class="nav" href="suno_tools.html"><i data-ico="AudioLines"></i>Audio converter</a>
+        <div class="eyebrow">Manage</div>
+        <a class="nav" href="#settings" data-tab="settings"><i data-ico="SlidersHorizontal"></i>Preferences</a>
+        <a class="nav" href="#features" data-tab="features"><i data-ico="LayoutGrid"></i>Feature guide</a>
+        <a class="nav" href="#help" data-tab="help"><i data-ico="CircleHelp"></i>Help &amp; setup</a>
+      </nav>
+      <div class="sidefoot">
+        <button class="nav" id="openDownloads"><i data-ico="FolderOpen"></i>Chrome downloads<i data-ico="ArrowUpRight" data-size="15"></i></button>
+        <div class="enginebox">
+          <div class="connection"><span class="dot" id="dot"></span><strong id="engine">Checking engine</strong></div>
+          <span id="engineDetail">127.0.0.1 · 8765</span>
+        </div>
+        <div class="version">MediaDock Pro · v6.0<button id="theme" class="ghost square" aria-label="Switch theme" title="Switch theme"><i data-ico="Sun"></i></button></div>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="head">
+      <div><h1 id="heading">Downloads</h1><p class="sub" id="subhead"></p></div>
+      <div class="actions" id="headtools">
+        <button class="square" id="refresh" aria-label="Refresh queue" title="Refresh queue"><i data-ico="RefreshCw"></i></button>
+        <button class="primary" id="newBatch"><i data-ico="Plus"></i>Add links</button>
+      </div>
+    </header>
+    <div class="toast" role="status" id="notice" hidden></div>
+    <div class="banner error" id="offline" hidden><i data-ico="TriangleAlert"></i><span id="offlineMessage"></span><button class="small" id="reconnect">Reconnect</button></div>
+    <section class="page" id="page-queue">
+      <div class="stats" id="stats">
+        <button data-view="all"><i data-ico="Files" data-size="21"></i><span>Total downloads</span><strong id="stTotal">–</strong></button>
+        <button data-view="active"><i data-ico="ArrowDownToLine" data-size="21"></i><span>In progress</span><strong id="stActive">–</strong></button>
+        <button data-view="complete"><i data-ico="CircleCheck" data-size="21"></i><span>Completed</span><strong id="stDone">–</strong></button>
+        <button data-view="issues"><i data-ico="CircleAlert" data-size="21"></i><span>Failed or cancelled</span><strong id="stError">–</strong></button>
+      </div>
+      <div class="panel queue">
+        <div class="toolbar">
+          <label class="searchbox"><i data-ico="Search" data-size="17"></i><input id="query" type="search" aria-label="Search downloads" placeholder="Search downloads"></label>
+          <select id="filter" aria-label="Filter downloads">
+            <option value="all">All statuses</option><option value="active">In progress</option><option value="complete">Completed</option><option value="paused">Paused</option><option value="issues">Failed or cancelled</option><option value="error">Failed</option><option value="cancelled">Cancelled</option>
+          </select>
+          <select id="sort" aria-label="Sort downloads"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="status">Active first</option><option value="platform">By platform</option></select>
+          <div class="history">
+            <button id="history" aria-expanded="false" aria-controls="historyMenu" title="History options" aria-label="History options" class="square"><i data-ico="Ellipsis" data-size="21"></i></button>
+            <div id="historyMenu" hidden>
+              <button id="exportCsv"><i data-ico="FileDown"></i>Export CSV</button>
+              <button id="exportJson"><i data-ico="FileJson"></i>Export JSON</button>
+              <hr>
+              <button id="clearDone">Clear completed</button>
+              <button id="clearErrors">Clear failed &amp; cancelled</button>
+              <button id="clearFinished" class="danger">Clear all finished</button>
+            </div>
+          </div>
+        </div>
+        <div id="jobs" class="jobs"></div>
+        <div class="tablefoot"><span id="results">Loading queue…</span><span><i data-ico="HardDrive" data-size="15"></i> Local history</span></div>
+      </div>
+    </section>
+    <section class="page" id="page-batch" hidden>
+      <div class="panel">
+        <div class="panelhead"><h2>Media links</h2><span id="urlCount" class="pill">0 / 20 links</span></div>
+        <textarea id="batchUrls" aria-label="Media links" rows="7" spellcheck="false" placeholder="Paste one video or post link per line"></textarea>
+        <div class="rowwrap">
+          <button class="small" id="pasteUrls"><i data-ico="ClipboardPaste" data-size="15"></i>Paste</button>
+          <button class="small" id="importBtn"><i data-ico="FileUp" data-size="15"></i>Import TXT or CSV</button>
+          <input id="importTxt" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+          <button class="small ghost" id="cleanUrls">Clean list</button>
+          <button class="small ghost" id="clearUrls">Clear</button>
+        </div>
+        <div class="three">
+          <div><label for="batchKind">Output format</label><select id="batchKind"></select></div>
+          <div><label for="batchQuality">Video quality</label><select id="batchQuality"><option value="best">Best available</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">4K (2160p)</option><option value="4320">8K (4320p)</option></select></div>
+          <button class="primary" id="submitBatch" disabled><i data-ico="ListPlus"></i><span>Add to queue</span></button>
+        </div>
+        <p class="muted">Use up to 20 public media links you have permission to save. The queue skips duplicate links. Available quality depends on the source.</p>
+      </div>
+    </section>
+<section class="page" id="page-settings" hidden><div class="panel">
+<div class="panelhead">
+<div>
+<h2>Output presets</h2>
+<p>Settings are stored locally in your Chrome profile and used by new jobs.</p>
+</div>
+<span class="chip">Saved on this device</span>
+</div>
+<form id="settingsForm">
+<div class="category">Audio conversion</div>
+<div class="setting-grid">
+<div>
+<label for="audio_bitrate">Audio bitrate</label><select name="audio_bitrate" id="audio_bitrate"><option>96</option>
+<option>128</option>
+<option>160</option>
+<option selected>192</option>
+<option>256</option>
+<option>320</option></select>
+</div>
+<div>
+<label for="audio_channels">Audio channels</label><select name="audio_channels" id="audio_channels"><option value="0">Keep original</option>
+<option value="1">Mono</option>
+<option value="2">Stereo</option></select>
+</div>
+<div>
+<label for="sample_rate">Sample rate</label><select name="sample_rate" id="sample_rate"><option value="0">Keep original</option>
+<option value="22050">22.05 kHz</option>
+<option value="44100">44.1 kHz</option>
+<option value="48000">48 kHz</option></select>
+</div>
+<div>
+<label for="gain">Volume gain</label><select name="gain" id="gain"><option value="-12">−12 dB</option>
+<option value="-6">−6 dB</option>
+<option value="-3">−3 dB</option>
+<option value="0" selected>0 dB</option>
+<option value="3">+3 dB</option>
+<option value="6">+6 dB</option>
+<option value="12">+12 dB</option></select>
+</div>
+</div>
+<div class="switch-grid">
+<label><input type="checkbox" name="normalize"> Loudness normalization</label><label><input type="checkbox" name="fade_in"> Fade in first 2 seconds</label><label><input type="checkbox" name="fade_out"> Fade out last 2 seconds (when end time is set)</label>
+</div>
+<div class="category">Clipping &amp; video preferences</div>
+<div class="setting-grid">
+<div>
+<label for="clip_start">Clip start (seconds)</label><input id="clip_start" type="number" name="clip_start" min="0" max="86400" value="0">
+</div>
+<div>
+<label for="clip_end">Clip end (seconds, 0 = full)</label><input id="clip_end" type="number" name="clip_end" min="0" max="86400" value="0">
+</div>
+<div>
+<label for="max_fps">Maximum preferred frame rate</label><select id="max_fps" name="max_fps"><option value="0">Any</option>
+<option value="30">30 fps</option>
+<option value="60">60 fps</option></select>
+</div>
+<div>
+<label for="codec">Preferred video codec</label><select id="codec" name="codec"><option value="auto">Auto</option>
+<option value="h264">H.264</option>
+<option value="vp9">VP9</option>
+<option value="av1">AV1</option></select>
+</div>
+</div>
+<p class="muted">Clipping is approximate for video because stream-copy uses nearby keyframes. Formats &amp; codecs depend on source and FFmpeg compatibility.</p>
+<div class="category">File naming</div>
+<div class="setting-grid">
+<div>
+<label for="filename_mode">Name template</label><select id="filename_mode" name="filename_mode"><option value="title_id">Title + unique ID</option>
+<option value="title">Title only</option>
+<option value="platform_title">Platform + title</option>
+<option value="uploader_title">Creator + title</option>
+<option value="date_title">Date + title</option></select>
+</div>
+<div>
+<label for="case">Filename letter case</label><select name="case" id="case"><option value="normal">Original</option>
+<option value="lower">lowercase</option>
+<option value="upper">UPPERCASE</option></select>
+</div>
+<div>
+<label for="prefix">Prefix</label><input id="prefix" name="prefix" maxlength="30" placeholder="e.g. Saved_">
+</div>
+<div>
+<label for="suffix">Suffix</label><input id="suffix" name="suffix" maxlength="30" placeholder="e.g. _archived">
+</div>
+</div>
+<div class="switch-grid">
+<label><input type="checkbox" name="underscores"> Spaces → underscores</label><label><input type="checkbox" name="ascii"> ASCII-only filename</label>
+</div>
+<div class="category">Chrome Downloads organization</div>
+<div class="setting-grid">
+<div>
+<label for="folder_group">Download subfolder</label><select id="folder_group" name="folder_group"><option value="default">MediaDock only</option>
+<option value="platform">Platform</option>
+<option value="type">Videos / Audio / Images</option>
+<option value="date">Date</option>
+<option value="platform_type">Platform / type</option>
+<option value="custom">My named folder</option></select>
+</div>
+<div>
+<label for="custom_folder">Custom subfolder (when selected)</label><input id="custom_folder" name="custom_folder" maxlength="45" placeholder="MyDownloads">
+</div>
+</div>
+<div class="switch-grid">
+<label><input type="checkbox" name="save_as"> Ask where to save each file</label><label><input type="checkbox" name="floating_button" checked> Show the download button on media pages</label>
+<label><input type="checkbox" name="scanner_button" checked> Show the page scanner button</label></div>
+<div class="category">Appearance</div>
+<div class="setting-grid"><div>
+<label for="ui_theme">Appearance</label><select name="ui_theme" id="ui_theme"><option value="dark">Dark</option>
+<option value="light">Light</option></select>
+</div></div>
+<div class="footeractions">
+<button class="primary" id="saveSettings" type="submit">Save preferences</button><button class="secondary small" id="resetSettings" type="button">Reset defaults</button><button class="secondary small" id="exportSettings" type="button">Export settings JSON</button><button class="small" type="button" id="settingsImportBtn">Import settings JSON</button><input type="file" id="importSettings" accept=".json,application/json" hidden>
+</div>
+</form>
+</div></section>
+<section class="page" id="page-features" hidden><div class="panel">
+<div class="panelhead">
+<div>
+<h2>Tools &amp; formats</h2>
+<p>Search by site, file type or task.</p>
+</div>
+<span class="chip" id="featureCount">100 total</span>
+</div>
+<input type="search" id="featureSearch" placeholder="Filter capabilities" aria-label="Filter capabilities"><div id="featureGroups"></div>
+</div></section>
+    <section class="page" id="page-help" hidden>
+      <div class="panel help">
+        <h2>Connect the local engine</h2>
+        <ol>
+          <li>Extract the package into a folder you can keep. Install Python 3.11 or later on Windows.</li>
+          <li>Run <code>START_MEDIADOCK_WINDOWS.bat</code>. Leave its window open during downloads, audio conversion and recording.</li>
+          <li>In <code>chrome://extensions</code>, enable Developer mode, select <b>Load unpacked</b> and choose the <code>chrome_extension</code> folder. Pin MediaDock and reload open media tabs.</li>
+        </ol>
+        <div class="rowwrap"><button class="small" id="updateInstructions">Update instructions</button><button class="small" id="copyEngine">Copy engine address</button></div>
+        <pre id="helpOutput" hidden></pre>
+        <h3>Page scanner</h3>
+        <p>Scroll to load images, then select <b>Scan this page</b>. You can download images as a ZIP or save direct video files individually. Scanning works without the engine.</p>
+        <h3>Record a Suno tab</h3>
+        <p>In the Suno panel, choose <b>Record</b> and a format. Clicking the pinned MediaDock icon on Suno starts recording that tab. Wait for REC, play the song, then click the toolbar icon again or use <b>Stop &amp; save</b>. Keep Chrome open until saving finishes.</p>
+        <h3>Keyboard shortcuts</h3>
+        <p><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> opens this dashboard.</p>
+        <p><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> toggles the downloader on supported media posts.</p>
+        <h3>Files &amp; privacy</h3>
+        <p>Save only media you own or have permission to download. Private or protected media may be unavailable. Recordings and conversions use the local engine. Downloads contact their source sites. The scanner stores links for the browser session and loads previews from the source.</p>
+        <p>Preferences stay in Chrome. Download URLs and cached files are kept on this computer. Clearing the list removes history entries only. You can clean the cache in <code>backend/downloads</code> after saving your files and closing the engine.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="design.js"></script><script src="links.js"></script><script src="features.js"></script><script src="dashboard.js"></script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audio converter · MediaDock Pro</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="base.css">
+  <style>
+  main{max-width:740px;margin:clamp(30px,6vh,68px) auto;padding:0 20px}
+  .head{margin-bottom:25px}.pill{gap:10px;padding:7px 12px}
+  .drop{width:100%;min-height:210px;display:flex;flex-direction:column;white-space:normal;border:1.5px dashed var(--border);background:var(--input);border-radius:14px;padding:25px;color:var(--ink)}
+  button.drop.drag,button.drop:hover:not(:disabled){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--input))}
+  .drop i{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin-bottom:7px;background:var(--mintbg);color:var(--brand)}
+  .drop strong{font-size:17px;letter-spacing:-.025em;max-width:100%;overflow-wrap:anywhere}
+  .drop span{font-weight:400;color:var(--muted);line-height:1.55;font-size:12px}
+  .row{display:flex;gap:14px;margin:23px 0;flex-wrap:wrap}
+  .field{flex:1 1 170px}select{width:100%}label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  #convert{min-height:44px}#message{margin-top:13px;overflow-wrap:anywhere;text-align:center}progress{margin-top:15px}
+  .help{margin-top:23px;padding:0 3px}.help h3{margin-bottom:7px}.hint{font-size:12px;margin-top:8px}
+  </style>
+</head>
+<body>
+<header class="barhead">
+  <a class="brand" data-brand href="dashboard.html"></a>
+  <a class="btn" href="dashboard.html"><i data-ico="LayoutGrid" data-size="16"></i>Dashboard</a>
+</header>
+<main>
+  <div class="head">
+    <div><h1>Audio converter</h1><p class="sub">Convert a file to MP3 or WAV on this computer.</p></div>
+    <div class="pill"><span class="dot" id="dot"></span><span id="engine">Checking engine</span></div>
+  </div>
+  <section class="panel">
+    <input id="file" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.webm" hidden>
+    <button id="drop" class="drop"><i data-ico="AudioLines" data-size="28"></i>
+      <strong id="filename">Drop audio here or choose a file</strong>
+      <span id="fileInfo">MP3, WAV, M4A, FLAC, OGG, Opus, AAC or WebM · Up to 90 MB</span>
+    </button>
+    <div class="row">
+      <div class="field"><label for="kind">Output format</label><select id="kind"><option value="mp3">MP3 · Compressed</option><option value="wav">WAV · 44.1 kHz PCM</option></select></div>
+      <div class="field" id="bitrateWrap"><label for="bitrate">MP3 bitrate</label><select id="bitrate"><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192" selected>192 kbps</option><option value="128">128 kbps</option></select></div>
+    </div>
+    <button id="convert" class="primary wide" disabled><i data-ico="Download"></i>Convert &amp; save</button>
+    <progress id="progress" hidden max="100" value="0"></progress>
+    <div id="message" class="muted" role="status">Choose a file to get started.</div>
+  </section>
+  <div class="help">
+    <h3>Using a song from Suno?</h3>
+    <p class="muted">Open your <a href="https://suno.com/library" target="_blank" rel="noopener noreferrer">Suno Library</a> and save the song using an available download option. Choose that file above to convert it locally.</p>
+    <p class="hint">Use only authorized audio. Converting compressed audio to WAV cannot restore lost detail.</p>
+  </div>
+</main>
+<script src="design.js"></script><script src="suno_tools.js"></script>
+</body></html>
